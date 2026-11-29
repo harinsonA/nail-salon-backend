@@ -98,7 +98,7 @@ class EstadoEnLaAgendaTests(NegocioTestCase):
         colaborador = self.navegador_de(Perfil.Rol.COLABORADOR)
         calendario = colaborador.get(reverse("calendar"))
         self.assertEqual(calendario.status_code, 200)
-        self.assertContains(calendario, "Hay un pago pendiente con Hi Agenda")
+        self.assertContains(calendario, "Hay un pago pendiente con Hi-Agenda")
         self.assertNotContains(calendario, "data-calendar-new")
         nueva = colaborador.get(reverse("create_appointment_from_calendar", args=["2026-11-26"]))
         self.assertEqual(nueva.status_code, 402)
@@ -111,7 +111,7 @@ class EstadoEnLaAgendaTests(NegocioTestCase):
             with self.subTest(rol=rol):
                 navegador = self.navegador_de(rol)
                 calendario = navegador.get(reverse("calendar"))
-                self.assertContains(calendario, "Hay un pago pendiente con Hi Agenda")
+                self.assertContains(calendario, "Hay un pago pendiente con Hi-Agenda")
                 self.assertContains(navegador.get(reverse("clients")), "Pago pendiente", status_code=402)
                 self.assertContains(navegador.get(reverse("incomes")), "Pago pendiente", status_code=402)
                 ajax = navegador.get(reverse("incomes_list"), HTTP_X_REQUESTED_WITH="XMLHttpRequest")
@@ -130,7 +130,7 @@ class CambiarEstadoDesdeElPanelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain="admin.localhost", tenant=publico, is_primary=True)
         cls.admin = User.objects.create_superuser(username="admin", password="x")
         cls.negocio = Negocio.objects.create(

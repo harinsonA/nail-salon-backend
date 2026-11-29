@@ -15,7 +15,7 @@ class BaseAdminTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain="admin.localhost", tenant=publico, is_primary=True)
         cls.admin = User.objects.create_superuser(username="admin", password="x")
 
@@ -34,7 +34,7 @@ class BaseAdminTests(TestCase):
         html = self.renderizar()
         self.assertIn('data-login-url="/admin/login/"', html)
         self.assertIn('action="/admin/logout/"', html)
-        self.assertIn("<title>Panel · Hi Agenda</title>", html)
+        self.assertIn("<title>Panel · Hi-Agenda</title>", html)
 
     def test_no_arrastra_piezas_del_negocio(self):
         html = self.renderizar()

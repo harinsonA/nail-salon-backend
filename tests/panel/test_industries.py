@@ -19,7 +19,7 @@ class IndustriesScreenTests(TestCase):
     def setUpTestData(cls):
         connection.set_schema_to_public()
         Rubro.objects.all().delete()
-        public = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        public = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain=PANEL, tenant=public, is_primary=True)
         cls.barber = Rubro.objects.create(codigo="barberia", nombre="Barbería")
         cls.spa = Rubro.objects.create(codigo="spa", nombre="Spa", activo=False)

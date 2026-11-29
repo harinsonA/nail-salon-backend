@@ -21,7 +21,7 @@ class SesionUnicaEnElPanelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain=PANEL, tenant=publico, is_primary=True)
         cls.admin = User.objects.create_superuser(
             username="admin", email="admin@hiagenda.cl", password=CLAVE, first_name="Ana", last_name="Rojas"

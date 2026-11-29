@@ -35,7 +35,7 @@ class PaginasDeErrorDelNegocioTests(NegocioTestCase):
         self.assertContains(respuesta, "Esta página no existe", status_code=404)
         self.assertContains(respuesta, f'href="{reverse("dashboard")}"', status_code=404)
         self.assertContains(respuesta, f'data-redirect-url="{reverse("dashboard")}"', status_code=404)
-        self.assertContains(respuesta, "Hi Agenda · Negocio errores", status_code=404)
+        self.assertContains(respuesta, "Hi-Agenda · Negocio errores", status_code=404)
 
     def test_el_404_lleva_al_calendario_al_colaborador(self):
         respuesta = self.navegador_de(Perfil.Rol.COLABORADOR).get("/no-existe/")
@@ -63,7 +63,7 @@ class PaginasDeErrorDelPanelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain="admin.localhost", tenant=publico, is_primary=True)
         cls.staff = User.objects.create_user(username="staff", password="x", is_staff=True)
 
@@ -82,14 +82,14 @@ class PaginasDeErrorDelPanelTests(TestCase):
         respuesta = self.panel.get("/admin/daw/")
         self.assertContains(respuesta, "Esta página no existe", status_code=404)
         self.assertContains(respuesta, "Ir al inicio del panel", status_code=404)
-        self.assertContains(respuesta, "Hi Agenda · Panel de administración", status_code=404)
+        self.assertContains(respuesta, "Hi-Agenda · Panel de administración", status_code=404)
 
 
 class PaginasDeErrorDeLaRaizTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain="localhost", tenant=publico, is_primary=True)
 
     def test_una_direccion_inexistente_vuelve_a_la_pagina_publica(self):

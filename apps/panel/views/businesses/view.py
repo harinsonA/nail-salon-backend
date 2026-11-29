@@ -420,7 +420,7 @@ class BusinessSettingsForm(forms.Form):
     notas_internas = NoteField(
         label="Notas internas",
         required=False,
-        help_text="Solo las ve el equipo de Hi Agenda. Hasta 250 caracteres.",
+        help_text="Solo las ve el equipo de Hi-Agenda. Hasta 250 caracteres.",
         widget=forms.Textarea(
             attrs={
                 "class": FORM_CONTROL_CLASS,

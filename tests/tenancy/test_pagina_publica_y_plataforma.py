@@ -13,7 +13,7 @@ class PaginaPublicaTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain="localhost", tenant=publico, is_primary=True)
         el_corte = Negocio.objects.create(
             schema_name="el_corte", nombre="El Corte", titular=Persona.objects.create(nombres="X")

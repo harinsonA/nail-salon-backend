@@ -13,8 +13,8 @@ from apps.tenancy.alta import url_en_dominio
 
 
 class PanelAdminSite(admin.AdminSite):
-    site_header = "Hi Agenda · Panel"
-    site_title = "Hi Agenda · Panel"
+    site_header = "Hi-Agenda · Panel"
+    site_title = "Hi-Agenda · Panel"
     login_form = PanelAuthenticationForm
 
     def each_context(self, request):

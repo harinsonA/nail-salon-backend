@@ -6,7 +6,7 @@ from apps.tenancy.models import Dominio, Negocio
 def asegurar_negocio_publico():
     return Negocio.objects.get_or_create(
         schema_name=get_public_schema_name(),
-        defaults={"nombre": "Hi Agenda", "estado": Negocio.Estado.ACTIVO},
+        defaults={"nombre": "Hi-Agenda", "estado": Negocio.Estado.ACTIVO},
     )
 
 

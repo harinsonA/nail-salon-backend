@@ -15,7 +15,7 @@ class MenuDelPanelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain=PANEL, tenant=publico, is_primary=True)
         cls.admin = User.objects.create_superuser(username="admin", password="clave-larga")
 
@@ -31,7 +31,7 @@ class MenuDelPanelTests(TestCase):
         respuesta = self.inicio()
         self.assertTemplateUsed(respuesta, "panel/inicio.html")
         self.assertTemplateUsed(respuesta, "panel/base.html")
-        self.assertContains(respuesta, "<title>Panel · Hi Agenda</title>")
+        self.assertContains(respuesta, "<title>Panel · Hi-Agenda</title>")
         self.assertContains(respuesta, "container-main")
         self.assertContains(respuesta, "Inicio")
         self.assertNotContains(respuesta, "admin/css/base.css")

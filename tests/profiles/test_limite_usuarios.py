@@ -111,7 +111,7 @@ class LimiteDeUsuariosEnElNegocioTests(NegocioTestCase):
         self.assertNotContains(pagina, "Llegaste al límite")
         self.assertContains(
             pagina,
-            'data-bs-title="Tu negocio puede tener hasta 3 cuentas activas. Si necesitas más, pide a Hi Agenda ampliar el límite."',
+            'data-bs-title="Tu negocio puede tener hasta 3 cuentas activas. Si necesitas más, pide a Hi-Agenda ampliar el límite."',
         )
         self.assertEqual(navegador.get(reverse("equipo_crear")).status_code, 403)
         respuesta = self.crear_miembro(navegador)
