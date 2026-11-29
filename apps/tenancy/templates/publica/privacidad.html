@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidad · Hi-Agenda</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/icons/icono-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/icons/icono-16x16.png' %}">
+  <link href="{% static 'css/custom/colors.main.css' %}" rel="stylesheet">
+  <link href="{% static 'css/custom/custom.privacy.css' %}" rel="stylesheet">
+</head>
+
+<body class="privacy-page">
+  <main class="privacy-document">
+    <a href="{% url 'pagina_publica' %}">
+      <img class="privacy-document__logo" src="{% static 'images/logos/logo-3.png' %}" alt="Hi-Agenda">
+    </a>
+
+    <h1>Política de privacidad</h1>
+    <p class="privacy-document__updated">Última actualización: 28 de noviembre de 2026</p>
+
+    <p>
+      Esta política explica qué datos trata Hi-Agenda, para qué los usa y cómo puedes ejercer tus derechos.
+      Se aplica al sistema web en {{ dominio_base }} y a la app Hi-Agenda para Android.
+    </p>
+
+    <h2>1. Quién es el responsable</h2>
+    <p>
+      Hi-Agenda es un servicio de Harinson José Arellan Itanare, con domicilio en Santiago de Chile.
+      Para cualquier consulta sobre tus datos escribe a <a href="mailto:{{ correo_contacto }}">{{ correo_contacto }}</a>.
+    </p>
+
+    <h2>2. Cómo funciona Hi-Agenda</h2>
+    <p>
+      Hi-Agenda es una agenda para negocios (salones, estudios y profesionales independientes).
+      Cada negocio contrata el servicio y crea las cuentas de las personas de su equipo.
+      La app no permite crear cuentas: solo entra quien ya tiene una cuenta en un negocio activo.
+    </p>
+    <p>
+      El negocio decide qué datos de sus clientes registra. Hi-Agenda los guarda y los procesa por encargo del negocio,
+      solo para prestarle el servicio.
+    </p>
+
+    <h2>3. Qué datos tratamos</h2>
+    <h3>De las personas que usan Hi-Agenda</h3>
+    <ul>
+      <li>Nombre, correo electrónico, teléfono y usuario.</li>
+      <li>La clave, guardada siempre cifrada: nadie puede leerla.</li>
+      <li>Datos de la sesión: el modelo del teléfono, la versión de la app y la fecha del último uso, para mantener la sesión segura.</li>
+    </ul>
+    <h3>De los clientes de cada negocio</h3>
+    <ul>
+      <li>Nombre, teléfono y correo electrónico.</li>
+      <li>Si el negocio los registra: país, identificador nacional (RUT) y notas.</li>
+      <li>Las citas: fecha, hora, servicios y la persona que atiende.</li>
+      <li>Los pagos de las citas: montos, abonos, anticipos y método de pago. Hi-Agenda nunca guarda tarjetas ni cuentas bancarias.</li>
+    </ul>
+    <h3>Registros de fallos</h3>
+    <p>
+      Cuando la app falla, envía un informe técnico del error para poder arreglarlo.
+      Ese informe no incluye datos personales: ni nombres, ni correos, ni capturas de pantalla, ni el contenido de las citas.
+    </p>
+
+    <h2>4. Para qué usamos los datos</h2>
+    <ul>
+      <li>Dar al negocio el servicio de agenda, clientes y pagos, en la web y en la app.</li>
+      <li>Mantener las cuentas seguras.</li>
+      <li>Encontrar y arreglar fallos.</li>
+    </ul>
+    <p>Hi-Agenda no muestra publicidad, no vende datos y no los usa para fines distintos a los de esta lista.</p>
+
+    <h2>5. Permisos del teléfono</h2>
+    <ul>
+      <li><strong>Contactos:</strong> solo se usan cuando tocas «Elegir de mis contactos» al crear un cliente. La app guarda únicamente el contacto que eliges; tu agenda completa nunca sale del teléfono.</li>
+      <li><strong>Huella digital:</strong> la comprueba Android. La app solo recibe si la huella coincide o no; nunca recibe ni guarda la huella.</li>
+      <li><strong>Conexión en segundo plano:</strong> para enviar al servidor los cambios que hiciste sin conexión.</li>
+    </ul>
+
+    <h2>6. Dónde se guardan y con quién se comparten</h2>
+    <p>Los datos se guardan en servidores de proveedores que trabajan para Hi-Agenda, fuera de Chile:</p>
+    <ul>
+      <li><strong>Render</strong>: aloja el sistema y la base de datos.</li>
+      <li><strong>Sentry</strong> (Estados Unidos): recibe los informes de fallos, sin datos personales.</li>
+    </ul>
+    <p>
+      La app guarda una copia de la agenda y los clientes del negocio en el teléfono para funcionar sin conexión.
+      Esa copia se borra al cerrar sesión o al desinstalar la app.
+    </p>
+    <p>Hi-Agenda no comparte los datos con nadie más, salvo que una autoridad lo exija conforme a la ley.</p>
+
+    <h2>7. Cuánto tiempo los guardamos</h2>
+    <p>
+      Mientras el negocio tenga el servicio activo. Si el negocio deja Hi-Agenda, puede pedir una copia de sus datos;
+      después se eliminan, salvo lo que la ley obligue a conservar.
+    </p>
+
+    <h2>8. Seguridad</h2>
+    <ul>
+      <li>Toda la información viaja cifrada (HTTPS).</li>
+      <li>Las claves se guardan cifradas.</li>
+      <li>La cuenta se bloquea tras varios intentos fallidos y cada persona tiene una sola sesión abierta a la vez.</li>
+    </ul>
+
+    <h2>9. Tus derechos</h2>
+    <p>
+      Según la ley chilena de protección de datos personales (Ley N° 19.628, modificada por la Ley N° 21.719),
+      puedes pedir acceso a tus datos, corregirlos, eliminarlos, oponerte a su uso y pedir una copia para llevarlos a otro servicio.
+    </p>
+    <ul>
+      <li>Si eres cliente de un negocio, puedes pedírselo al negocio o escribirnos.</li>
+      <li>Si usas Hi-Agenda en un negocio, puedes pedírselo a la persona a cargo del negocio o escribirnos.</li>
+    </ul>
+    <p>
+      Escribe a <a href="mailto:{{ correo_contacto }}">{{ correo_contacto }}</a>.
+      Respondemos dentro de 30 días corridos.
+    </p>
+
+    <h2>10. Menores de edad</h2>
+    <p>Hi-Agenda está pensada para negocios y para personas mayores de 18 años. No está dirigida a menores.</p>
+
+    <h2>11. Cambios a esta política</h2>
+    <p>
+      Si cambia algo importante, actualizaremos esta página y su fecha. Si el cambio afecta cómo usamos tus datos,
+      lo avisaremos en el sistema antes de aplicarlo.
+    </p>
+
+    <p class="privacy-document__footer">&copy; {% now "Y" %} Hi-Agenda</p>
+  </main>
+</body>
+
+</html>

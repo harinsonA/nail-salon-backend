@@ -1,10 +1,11 @@
 from django.urls import path
 
 from apps.settings.app_release.view import AppReleaseView
-from apps.tenancy.views import pagina_publica
+from apps.tenancy.views import pagina_publica, politica_de_privacidad
 
 urlpatterns = [
     path("", pagina_publica, name="pagina_publica"),
+    path("privacidad/", politica_de_privacidad, name="politica_de_privacidad"),
     path("api/platform/app-release/", AppReleaseView.as_view(), name="app_release"),
 ]
 

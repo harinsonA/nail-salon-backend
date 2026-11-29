@@ -1,0 +1,99 @@
+* {
+  box-sizing: border-box;
+}
+
+.privacy-page {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px 64px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-strong);
+  background: var(--gradient-body);
+}
+
+.privacy-document {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 44px;
+  border-radius: 24px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-surface-translucent);
+  box-shadow: var(--shadow-card);
+}
+
+.privacy-document__logo {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+
+.privacy-document h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.privacy-document__updated {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.privacy-document h2 {
+  margin: 32px 0 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.privacy-document h3 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.privacy-document p,
+.privacy-document ul {
+  margin: 0 0 12px;
+}
+
+.privacy-document ul {
+  padding-left: 20px;
+}
+
+.privacy-document li {
+  margin-bottom: 4px;
+}
+
+.privacy-document a {
+  color: var(--text-link);
+}
+
+.privacy-document a:hover {
+  color: var(--text-link-hover);
+}
+
+.privacy-document__footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .privacy-page {
+    padding: 16px 16px 40px;
+  }
+
+  .privacy-document {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+}

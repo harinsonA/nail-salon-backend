@@ -47,6 +47,23 @@ class PaginaPublicaTests(TestCase):
                 self.assertEqual(respuesta.status_code, 200)
                 self.assertContains(respuesta, "No encontramos ese negocio")
 
+    def test_la_politica_de_privacidad_es_publica_en_la_raiz(self):
+        respuesta = self.raiz.get("/privacidad/")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "Política de privacidad")
+        self.assertContains(respuesta, "Harinson José Arellan Itanare")
+        self.assertContains(respuesta, "mailto:arellan.harinson@gmail.com")
+        self.assertContains(self.raiz.get("/"), 'href="http://localhost/privacidad/"')
+
+    def test_el_ingreso_del_panel_enlaza_la_politica_de_la_raiz(self):
+        Dominio.objects.create(domain="admin.localhost", tenant=Negocio.objects.get(schema_name=get_public_schema_name()))
+        respuesta = Client(HTTP_HOST="admin.localhost:8000").get("/admin/login/")
+        self.assertContains(respuesta, 'href="http://localhost:8000/privacidad/"')
+
+    def test_la_politica_no_vive_en_los_negocios(self):
+        respuesta = Client(HTTP_HOST="el-corte.localhost").get("/privacidad/")
+        self.assertNotEqual(respuesta.status_code, 200)
+
     def test_el_resto_de_la_raiz_sigue_en_404(self):
         for ruta in ("/admin/login/", "/inicio_sesion/", "/calendario/"):
             with self.subTest(ruta=ruta):
