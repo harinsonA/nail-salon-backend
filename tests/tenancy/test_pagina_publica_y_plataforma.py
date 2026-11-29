@@ -53,7 +53,12 @@ class PaginaPublicaTests(TestCase):
         self.assertContains(respuesta, "Política de privacidad")
         self.assertContains(respuesta, "Harinson José Arellan Itanare")
         self.assertContains(respuesta, "mailto:arellan.harinson@gmail.com")
-        self.assertContains(self.raiz.get("/"), 'href="/privacidad/"')
+        self.assertContains(self.raiz.get("/"), 'href="http://localhost/privacidad/"')
+
+    def test_el_ingreso_del_panel_enlaza_la_politica_de_la_raiz(self):
+        Dominio.objects.create(domain="admin.localhost", tenant=Negocio.objects.get(schema_name=get_public_schema_name()))
+        respuesta = Client(HTTP_HOST="admin.localhost:8000").get("/admin/login/")
+        self.assertContains(respuesta, 'href="http://localhost:8000/privacidad/"')
 
     def test_la_politica_no_vive_en_los_negocios(self):
         respuesta = Client(HTTP_HOST="el-corte.localhost").get("/privacidad/")

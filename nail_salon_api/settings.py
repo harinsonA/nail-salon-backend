@@ -179,6 +179,7 @@ TEMPLATES = [
                 "apps.profiles.context_processors.permisos",
                 "apps.tenancy.context_processors.estado_del_negocio",
                 "apps.tenancy.context_processors.user_limit",
+                "apps.tenancy.context_processors.politica_de_privacidad",
             ],
         },
     },
