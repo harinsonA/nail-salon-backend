@@ -104,7 +104,7 @@ class PanelDeLaPlataformaTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain="admin.localhost", tenant=publico, is_primary=True)
 
     def test_tu_panel_sigue_con_superusuario_y_sin_perfiles(self):

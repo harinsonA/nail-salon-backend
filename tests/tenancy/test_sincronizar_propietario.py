@@ -19,7 +19,7 @@ class SincronizarPropietarioTests(NegocioTestCase):
     def setUpTestData(cls):
         connection.set_schema_to_public()
         publico = Negocio.objects.create(
-            schema_name=get_public_schema_name(), nombre="Hi Agenda"
+            schema_name=get_public_schema_name(), nombre="Hi-Agenda"
         )
         Dominio.objects.create(
             domain="admin.localhost", tenant=publico, is_primary=True

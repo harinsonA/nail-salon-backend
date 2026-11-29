@@ -32,7 +32,7 @@ class NegocioTests(TestCase):
             self.crear(titular=None)
 
     def test_el_negocio_public_no_lleva_titular(self):
-        negocio = self.crear(schema_name="public", nombre="Hi Agenda", titular=None)
+        negocio = self.crear(schema_name="public", nombre="Hi-Agenda", titular=None)
         self.assertIsNone(negocio.titular)
 
     def test_estado_desde_cambia_solo_con_el_estado(self):

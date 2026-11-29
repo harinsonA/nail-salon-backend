@@ -79,7 +79,7 @@ class BloqueoEnElLoginDelNegocioTests(NegocioTestCase):
     def test_la_propietaria_bloqueada_pide_ayuda_al_soporte(self):
         self.crear(Rol.PROPIETARIO, "maria")
         respuesta = self.fallar("maria@correo.cl", 5)
-        self.assertContains(respuesta, "pide ayuda al soporte de Hi Agenda")
+        self.assertContains(respuesta, "pide ayuda al soporte de Hi-Agenda")
 
     def test_bloqueada_no_entra_ni_con_la_clave_correcta(self):
         laura = self.crear(Rol.COLABORADOR, "laura")

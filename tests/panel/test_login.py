@@ -17,7 +17,7 @@ class LoginDelPanelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        publico = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain=PANEL, tenant=publico, is_primary=True)
         cls.admin = User.objects.create_superuser(username="admin", email="admin@correo.cl", password="clave-larga")
 
@@ -37,7 +37,7 @@ class LoginDelPanelTests(TestCase):
     def test_el_encabezado_habla_del_panel_y_no_del_negocio(self):
         respuesta = self.panel.get(RUTA)
         self.assertContains(respuesta, "Panel de administración")
-        self.assertContains(respuesta, "Negocios, titulares y dominios de Hi Agenda")
+        self.assertContains(respuesta, "Negocios, titulares y dominios de Hi-Agenda")
         self.assertNotContains(respuesta, "Bienvenida")
 
     def test_pide_usuario_y_contrasena(self):

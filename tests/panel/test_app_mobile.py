@@ -54,7 +54,7 @@ class AppMobilePanelTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         connection.set_schema_to_public()
-        public = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi Agenda")
+        public = Negocio.objects.create(schema_name=get_public_schema_name(), nombre="Hi-Agenda")
         Dominio.objects.create(domain=PANEL, tenant=public, is_primary=True)
         cls.superuser = User.objects.create_superuser(
             username="admin", password="x", first_name="Ana", last_name="Rojas"

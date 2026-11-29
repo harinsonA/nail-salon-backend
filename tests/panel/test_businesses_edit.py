@@ -61,7 +61,7 @@ class BusinessEditTests(TestCase):
     def setUpTestData(cls):
         connection.set_schema_to_public()
         public = Negocio.objects.create(
-            schema_name=get_public_schema_name(), nombre="Hi Agenda"
+            schema_name=get_public_schema_name(), nombre="Hi-Agenda"
         )
         Dominio.objects.create(domain=PANEL, tenant=public, is_primary=True)
         cls.barber = Rubro.objects.get(codigo="barberia")

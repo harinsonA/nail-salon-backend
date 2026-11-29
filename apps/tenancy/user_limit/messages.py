@@ -5,7 +5,7 @@ LIMIT_REQUIRED = "Escribe el límite de usuarios o marca «Sin límite»."
 OVER_LIMIT_NOTICE = "Solo la propietaria podrá entrar hasta que desactive {excess}."
 NO_FREE_SEAT = (
     "Llegaste al límite de {limit}. Para sumar a alguien, desactiva una cuenta "
-    "o pide a Hi Agenda ampliar el límite."
+    "o pide a Hi-Agenda ampliar el límite."
 )
 OVER_LIMIT_LOGIN = (
     "Este negocio tiene más cuentas activas que su límite de usuarios. "
@@ -17,7 +17,7 @@ OVER_LIMIT_MEMBER_ACTION = (
 )
 TEAM_DISABLED = "Este negocio no tiene sección Equipo."
 CAPACITY_HELP = (
-    "Tu negocio puede tener hasta {limit}. Si necesitas más, pide a Hi Agenda "
+    "Tu negocio puede tener hasta {limit}. Si necesitas más, pide a Hi-Agenda "
     "ampliar el límite."
 )
 

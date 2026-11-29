@@ -66,7 +66,7 @@ def site_context(request):
     if connection.schema_name != get_public_schema_name():
         url, label, destination = business_home(request)
         name = getattr(connection.tenant, "nombre", "")
-        footer = f"Hi Agenda · {name}" if name else "Hi Agenda"
+        footer = f"Hi-Agenda · {name}" if name else "Hi-Agenda"
         return {"site": "negocio", "home_url": url, "home_label": label, "destination": destination, "footer": footer}
     if PanelSoloEnSubdominioMiddleware.es_el_panel(request):
         return {
@@ -74,14 +74,14 @@ def site_context(request):
             "home_url": safe_reverse("admin:index", settings.PUBLIC_SCHEMA_URLCONF),
             "home_label": "Ir al inicio del panel",
             "destination": "al inicio del panel",
-            "footer": "Hi Agenda · Panel de administración",
+            "footer": "Hi-Agenda · Panel de administración",
         }
     return {
         "site": "raiz",
         "home_url": safe_reverse("pagina_publica", settings.RAIZ_URLCONF),
         "home_label": "Ir al inicio",
         "destination": "al inicio",
-        "footer": "Hi Agenda",
+        "footer": "Hi-Agenda",
     }
 
 
