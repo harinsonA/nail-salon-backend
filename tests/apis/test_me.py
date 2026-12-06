@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
 from django.test import Client
 from django.urls import reverse
@@ -6,12 +8,14 @@ from apps.profiles.models import Perfil
 from apps.settings.preferences.registry import (
     APP_CALENDAR_VIEW,
     APP_IDLE_LOCK_MINUTES,
+    APP_SENTRY_TEST,
     CALENDAR_DEFAULT_VIEW,
     CALENDAR_SHOW_DEBT,
     RESERVATION_AMOUNT,
     RESERVATION_ENABLED,
     SESSION_IDLE_MINUTES,
 )
+from apps.settings.preferences.sentry_test import SentryTest
 from apps.settings.preferences.service import get_preference, set_preference
 from apps.tenancy.models import Negocio
 from tests.apis.base import ApiTestCase
@@ -105,6 +109,16 @@ class MeTests(ApiTestCase):
         self.assertTrue(preferences["reservation_enabled"])
         self.assertEqual(preferences["reservation_amount"], 5000)
         self.assertEqual(preferences["reservation_payment_method"], "EFECTIVO")
+        self.assertNotIn("sentry_test", preferences)
+
+    def test_sentry_test_only_goes_to_demo_with_the_preference_on(self):
+        self.log_in_as(Rol.COLABORADOR)
+        set_preference(APP_SENTRY_TEST.key, True)
+        self.assertNotIn("sentry_test", self.me()["preferences"])
+        with patch.object(SentryTest, "DEMO_SCHEMA", self.esquema):
+            self.assertTrue(self.me()["preferences"]["sentry_test"])
+            set_preference(APP_SENTRY_TEST.key, False)
+            self.assertNotIn("sentry_test", self.me()["preferences"])
 
 
 class MePreferencesTests(ApiTestCase):

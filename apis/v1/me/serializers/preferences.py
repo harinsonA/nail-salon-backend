@@ -15,3 +15,4 @@ class PreferencesSerializer(serializers.Serializer):
     reservation_amount = serializers.IntegerField(read_only=True)
     reservation_discounts_total = serializers.BooleanField(read_only=True)
     reservation_payment_method = serializers.ChoiceField(choices=MetodoPago.CHOICES, read_only=True)
+    sentry_test = serializers.BooleanField(read_only=True)
