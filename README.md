@@ -308,6 +308,20 @@ nail-salon-backend/
 | `/Perfil/` | Modal de perfil, contraseña y preferencias de seguridad |
 | `/sesion/ping/` | Mantiene viva la sesión desde el aviso de inactividad |
 
+### 📱 API de la app Android
+
+La app Hi-Agenda (repositorio aparte) habla con cada negocio por `/api/v1/`, en el subdominio del negocio. Rutas y JSON en inglés; los permisos son los mismos de la web por rol.
+
+| Grupo | Rutas |
+|---|---|
+| Arranque y sesión | `startup/`, `session/login/`, `session/refresh/`, `session/biometric/`, `session/logout/`, `account/password/` |
+| Cuenta | `me/`, `me/profile/`, `me/preferences/` |
+| Datos | `home/`, `sync/changes/`, catálogos, `clients/`, `categories/`, `services/` |
+| Citas | `appointments/`, `appointments/<id>/`, `.../complete/`, `.../cancel/`, `.../restore/`, `appointment-settings/reservation/` |
+| Esquema | `schema/` y `docs/` (Swagger, solo con `DEBUG=True`) |
+
+En la raíz, `POST /api/platform/app-release/` recibe `{"version": "x.y.z"}` con `Authorization: Bearer <APP_RELEASE_SECRET>` y actualiza la «Última versión» de la app que ve el panel.
+
 ## 💾 Modelos de Datos
 
 ### Cliente
@@ -583,6 +597,13 @@ Acceder a `http://localhost:8000/` → redirige a `/calendario/` tras iniciar se
 | `SECURITY_TEMPORARY_LOCK_MINUTES` | `15` | Minutos que dura ese bloqueo temporal |
 | `SECURITY_PERMANENT_LOCK_FAILURES` | `10` | Fallos seguidos que bloquean la cuenta hasta que alguien la desbloquee; debe ser mayor que el temporal |
 | `SECURITY_SINGLE_SESSION` | `True` | Una sola sesión abierta por cuenta |
+| `DOMINIO_BASE` | `localhost` | Dominio raíz; cada negocio vive en `<negocio>.<DOMINIO_BASE>` y el panel en `admin.<DOMINIO_BASE>` |
+| `SECURE_HSTS_SECONDS` | `3600` | Duración de HSTS cuando `DEBUG=False` |
+| `API_LOGIN_RATE` | `10/min` | Límite de intentos de ingreso en la API de la app |
+| `API_REFRESH_RATE` | `30/min` | Límite de renovaciones de sesión en la API de la app |
+| `API_NUM_PROXIES` | `1` | Proxies delante del servidor, para leer la IP real en esos límites |
+| `APP_RELEASE_SECRET` | vacío | Clave que manda la Action «Release» de la app; vacía, la ruta de publicación responde 401 |
+| `DATABASE_TEST_HOST` | vacío | Host de PostgreSQL para las pruebas, si no es el mismo de la base |
 
 ## 🚀 Deployment
 
@@ -630,6 +651,8 @@ SECRET_KEY=clave-secreta-segura
 DEBUG=False                     # opcional: es el default si no se define
 REDIS_URL=redis://...           # Internal URL de la instancia Key Value
 CELERY_TASK_ALWAYS_EAGER=False  # True corre las tareas dentro del request, sin el worker
+DOMINIO_BASE=hi-agenda.com      # raíz pública; negocios y panel en subdominios
+APP_RELEASE_SECRET=...          # el mismo valor que el secret de la Action «Release» de la app
 ```
 
 `ALLOWED_HOSTS` y `CSRF_TRUSTED_ORIGINS` se derivan automáticamente de `RENDER_EXTERNAL_HOSTNAME`, que Render inyecta solo.
