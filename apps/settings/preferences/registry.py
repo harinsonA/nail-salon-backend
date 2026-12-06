@@ -153,6 +153,20 @@ APP_MODULE = BooleanPreference(
 )
 
 
+APP_SENTRY_TEST = BooleanPreference(
+    key="app_sentry_prueba_errores",
+    label="Prueba de errores de Sentry",
+    help_text=(
+        "Muestra en Opciones de la app un botón que envía un error de prueba "
+        "a Sentry, para comprobar que llegan con la línea exacta del código. "
+        "Solo funciona en el negocio demo y se activa solo desde la base de datos."
+    ),
+    default=False,
+    category=Category.FUNCIONES_NUEVAS,
+    scope=Scope.NEGOCIO,
+)
+
+
 APP_MINIMUM_VERSION = VersionPreference(
     key="app_version_minima",
     label="Versión mínima",
@@ -260,6 +274,7 @@ PREFERENCES = PreferenceRegistry(
     RESERVATION_AMOUNT,
     RESERVATION_PAYMENT_METHOD,
     APP_MODULE,
+    APP_SENTRY_TEST,
     APP_MINIMUM_VERSION,
     APP_LATEST_VERSION,
     APP_MAINTENANCE,

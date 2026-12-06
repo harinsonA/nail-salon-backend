@@ -11,6 +11,7 @@ from apps.settings.preferences.registry import (
     RESERVATION_ENABLED,
     RESERVATION_PAYMENT_METHOD,
 )
+from apps.settings.preferences.sentry_test import SentryTest
 
 
 class PreferencesData:
@@ -30,7 +31,10 @@ class PreferencesData:
     @classmethod
     def of(cls, user) -> dict:
         values = MobilePreferences(user).values()
-        return {name: values[key] for name, key in cls.KEYS.items()}
+        data = {name: values[key] for name, key in cls.KEYS.items()}
+        if SentryTest.enabled():
+            data["sentry_test"] = True
+        return data
 
     @classmethod
     def keys_for(cls, changes: dict) -> dict:
