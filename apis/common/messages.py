@@ -39,3 +39,5 @@ APPOINTMENT_PREPAID_CHANGED = (
 APPOINTMENT_PAYMENT_CHANGED = (
     "El pago de esta cita tuvo cambios desde otro dispositivo. Revisa los montos y vuelve a confirmar."
 )
+PAYMENT_NOT_FOUND = "Este pago ya no existe."
+PAYMENT_SETTLED = "Este pago ya no tiene saldo pendiente."

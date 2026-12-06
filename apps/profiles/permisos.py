@@ -57,6 +57,7 @@ SOLO_ADMINISTRACION = {
     "api_category",
     "api_services",
     "api_service",
+    "api_debtors",
 }
 
 CLIENTES_EN_PAUSA_CON_MOROSO = {
@@ -140,6 +141,7 @@ PARA_TODO_EL_EQUIPO = {
     "api_appointment_complete",
     "api_appointment_cancel",
     "api_appointment_restore",
+    "api_payment_installment",
     "api_schema",
     "api_docs",
 }
