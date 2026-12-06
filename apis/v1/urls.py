@@ -12,6 +12,8 @@ from apis.v1.clients.view import ClientsView, ClientView
 from apis.v1.docs.view import DocsView, SchemaView
 from apis.v1.home.view import HomeView
 from apis.v1.me.view import MeView, PreferencesView, ProfileView
+from apis.v1.payments.views.debtors import DebtorsView
+from apis.v1.payments.views.installment import InstallmentView
 from apis.v1.services.views.categories import CategoriesView, CategoryView
 from apis.v1.services.views.services import ServicesView, ServiceView
 from apis.v1.session.view import BiometricView, LoginView, LogoutView, RefreshView
@@ -49,6 +51,12 @@ urlpatterns = [
         "appointments/<int:pk>/restore/",
         AppointmentRestoreView.as_view(),
         name="api_appointment_restore",
+    ),
+    path("debtors/", DebtorsView.as_view(), name="api_debtors"),
+    path(
+        "payments/<int:pk>/installment/",
+        InstallmentView.as_view(),
+        name="api_payment_installment",
     ),
     path(
         "appointment-settings/reservation/",
