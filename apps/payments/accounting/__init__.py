@@ -1,4 +1,5 @@
 from apps.payments.accounting.account import PaymentAccount
+from apps.payments.accounting.completed_payments import CompletedPayments
 from apps.payments.accounting.constants import ZERO
 from apps.payments.accounting.detail import PaymentDetail
 from apps.payments.accounting.expressions import PaymentExpressions
@@ -16,6 +17,7 @@ __all__ = [
     "AppointmentLedger",
     "AppointmentPaymentService",
     "AppointmentPaymentSummary",
+    "CompletedPayments",
     "InstallmentService",
     "Movements",
     "PaymentAccount",
