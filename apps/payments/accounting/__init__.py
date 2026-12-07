@@ -6,6 +6,7 @@ from apps.payments.accounting.header import PaymentHeader
 from apps.payments.accounting.labels import PaymentLabels
 from apps.payments.accounting.ledger import AppointmentLedger
 from apps.payments.accounting.lifecycle import AppointmentPaymentService, InstallmentService
+from apps.payments.accounting.movements import Movements
 from apps.payments.accounting.rows import PaymentRowFactory
 from apps.payments.accounting.service_lines import ServiceLines
 from apps.payments.accounting.summary import AppointmentPaymentSummary
@@ -16,6 +17,7 @@ __all__ = [
     "AppointmentPaymentService",
     "AppointmentPaymentSummary",
     "InstallmentService",
+    "Movements",
     "PaymentAccount",
     "PaymentDetail",
     "PaymentExpressions",
