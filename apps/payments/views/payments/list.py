@@ -4,7 +4,6 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import TemplateView
 
-from apps.appointments.models import Cita
 from apps.common.base_list_view_ajax import BaseListViewAjax
 from apps.common.custom_time_fields import MONTH_NUMBER_TO_NAME, CustomMonthField
 from apps.common.exports.columns import ExcelColumn
@@ -12,10 +11,8 @@ from apps.common.exports.excel_export_mixin import ExcelExportMixin
 from apps.common.utils.currency import Money
 from apps.common.utils.dates import format_short_date_time
 from apps.common.views.base_views import ProtectedView
-from apps.payments.accounting import PaymentExpressions
+from apps.payments.accounting import CompletedPayments
 from apps.payments.models import Pago
-
-from ...choices import EstadoPago
 
 """========================================================================="""
 # region ........ Form
@@ -69,10 +66,7 @@ class PaymentsListView(BaseListViewAjax):
     model = Pago
     include_options_column = False
     filter_form_class = PaymentsFilterForm
-    _filters = {
-        "estado_pago__in": [EstadoPago.COMPLETADO],
-        "cita__estado": Cita.EstadoChoices.COMPLETADA,
-    }
+    _filters = CompletedPayments.FILTERS
 
     field_list = [
         "fecha_cita",
@@ -91,7 +85,7 @@ class PaymentsListView(BaseListViewAjax):
     }
 
     def get_queryset(self):
-        return PaymentExpressions.with_appointment_summary(super().get_queryset())
+        return CompletedPayments.summarized(super().get_queryset())
 
     def get_values(self, queryset):
         values = super().get_values(queryset)

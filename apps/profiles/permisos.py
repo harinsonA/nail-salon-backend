@@ -57,6 +57,7 @@ SOLO_ADMINISTRACION = {
     "api_category",
     "api_services",
     "api_service",
+    "api_completed_payments",
     "api_debtors",
     "api_movements",
 }
