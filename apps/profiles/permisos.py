@@ -58,6 +58,7 @@ SOLO_ADMINISTRACION = {
     "api_services",
     "api_service",
     "api_debtors",
+    "api_movements",
 }
 
 CLIENTES_EN_PAUSA_CON_MOROSO = {

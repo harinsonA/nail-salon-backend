@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 from django import forms
-from django.db.models import Sum
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.generic import TemplateView
@@ -14,7 +13,7 @@ from apps.common.form_classes import FORM_SELECT_CLASS
 from apps.common.utils.currency import Money
 from apps.common.utils.dates import format_short_date_time
 from apps.common.views.base_views import ProtectedView
-from apps.payments.accounting import PaymentExpressions, PaymentLabels
+from apps.payments.accounting import Movements, PaymentLabels
 from apps.payments.models import DetallePago
 
 from ...choices import MetodoPago, TipoMovimiento
@@ -39,13 +38,6 @@ VALID_MOVEMENTS = {value for value, _ in TipoMovimiento.CHOICES}
 def get_default_date_range():
     today = timezone.localdate()
     return today - timedelta(days=DEFAULT_RANGE_IN_DAYS), today
-
-
-def movements():
-    return DetallePago.objects.annotate(
-        tipo_movimiento=PaymentExpressions.movement_kind(),
-        monto_movimiento=PaymentExpressions.signed_amount(),
-    )
 
 
 # endregion
@@ -134,7 +126,7 @@ class IncomesView(ProtectedView, TemplateView):
 
 class IncomesListView(BaseListViewAjax):
     model = DetallePago
-    queryset = movements()
+    queryset = Movements.annotated()
     include_options_column = False
     filter_form_class = IncomesFilterForm
     _filters = {"pago__is_removed": False}
@@ -191,11 +183,7 @@ class IncomesListView(BaseListViewAjax):
         return values
 
     def additional_data(self, queryset) -> dict:
-        additional_data = queryset.aggregate(
-            total_ingresos=Sum("monto_pago", filter=PaymentExpressions.incoming()),
-            total_egresos=Sum("monto_pago", filter=~PaymentExpressions.incoming()),
-            total_neto=PaymentExpressions.net_paid(),
-        )
+        additional_data = Movements.totals(queryset)
         return {
             "total_ingresos": Money.format(additional_data.get("total_ingresos")),
             "total_egresos": Money.format(additional_data.get("total_egresos")),
