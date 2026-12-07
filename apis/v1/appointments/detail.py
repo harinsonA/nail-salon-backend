@@ -1,3 +1,4 @@
+from apis.v1.appointments.saving import AppointmentSaving
 from apps.appointments.panel import AppointmentPanel
 
 """========================================================================="""
@@ -29,6 +30,8 @@ class AppointmentDetail:
             "team": context["team"],
             "payment": self.payment(),
             "created": {"name": context["created_by"] or "—", "when": context["created_at"]},
+            "appointment": AppointmentSaving.reloaded(self.appointment),
+            "client": self.appointment.cliente,
         }
 
 

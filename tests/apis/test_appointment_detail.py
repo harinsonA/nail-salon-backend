@@ -112,3 +112,14 @@ class AppointmentDetailApiTests(ApiTestCase):
         self.api_client.force_authenticate(collaborator)
         self.assertEqual(self.detail(own).status_code, 200)
         self.assertApiError(self.detail(others), 404, "not_found")
+
+    def test_brings_appointment_and_client_for_an_old_debt(self):
+        appointment = self.appointment(estado=Cita.EstadoChoices.COMPLETADA, day=date(2020, 3, 2))
+        payment = self.payment(appointment)
+        body = self.detail(appointment).json()
+        self.assertEqual(body["appointment"]["id"], appointment.pk)
+        self.assertEqual(body["appointment"]["fecha_agenda"], "2020-03-02")
+        self.assertEqual(body["appointment"]["payment"]["id"], payment.pk)
+        self.assertEqual([line["nombre_servicio"] for line in body["appointment"]["services"]], ["Manicure"])
+        self.assertEqual(body["client"]["id"], self.client_row.pk)
+        self.assertEqual(body["client"]["telefono"], "+56911112222")
