@@ -31,16 +31,38 @@ class MovementsPeriod:
         return self.month_dates(month)
 
 
+class MovementKind:
+    INCOME = "income"
+    EXPENSE = "expense"
+    CHOICES = (INCOME, EXPENSE)
+    TO_MODEL = {INCOME: TipoMovimiento.INGRESO, EXPENSE: TipoMovimiento.EGRESO}
+
+
 class MovementsPage:
     SIZE = 30
     ORDERING = ("-fecha_pago", "-pk")
 
-    def __init__(self, period, page=1):
+    def __init__(self, period, page=1, method=None, movement=None):
         self.period = period
         self.page = max(page, 1)
+        self.method = method or None
+        self.movement = movement or None
 
     def queryset(self):
-        return Movements.between(Movements.queryset(), self.period.start, self.period.end)
+        movements = Movements.between(Movements.queryset(), self.period.start, self.period.end)
+        movements = Movements.of_method(movements, self.method)
+        return Movements.of_kind(movements, MovementKind.TO_MODEL.get(self.movement))
+
+    def by_method(self, movements):
+        expense = self.movement == MovementKind.EXPENSE
+        return [
+            {
+                "method": item["metodo_pago"],
+                "method_label": PaymentLabels.method(item["metodo_pago"]),
+                "amount": self.amount(item["total"]),
+            }
+            for item in Movements.by_method(movements, expense=expense)
+        ]
 
     @staticmethod
     def amount(value):
@@ -51,6 +73,7 @@ class MovementsPage:
         return {
             "id": movement.pk,
             "appointment_id": movement.pago.cita_id,
+            "appointment_date": movement.pago.fecha_cita,
             "client": movement.pago.cliente_nombre,
             "payment_date": movement.fecha_pago,
             "method": movement.metodo_pago,
@@ -70,10 +93,13 @@ class MovementsPage:
             "period": self.period.period,
             "date_from": self.period.start,
             "date_to": self.period.end,
+            "method": self.method,
+            "movement": self.movement,
             "count": movements.count(),
             "income": self.amount(totals["total_ingresos"]),
             "expense": self.amount(totals["total_egresos"]),
             "net": self.amount(totals["total_neto"]),
+            "by_method": self.by_method(movements),
             "page": self.page,
             "has_next": len(rows) > self.SIZE,
             "results": [self.row(movement) for movement in rows[: self.SIZE]],

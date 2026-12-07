@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
-from apis.v1.payments.movements import MovementsPeriod
+from apis.v1.payments.movements import MovementKind, MovementsPage, MovementsPeriod
+from apps.payments.choices import MetodoPago
 
 RANGE_REQUIRED = "Elige la fecha de inicio y la de término."
 
@@ -11,6 +12,12 @@ class MovementsQuerySerializer(serializers.Serializer):
     )
     date_from = serializers.DateField(required=False)
     date_to = serializers.DateField(required=False)
+    method = serializers.ChoiceField(
+        choices=[value for value, _ in MetodoPago.CHOICES], required=False, allow_blank=True
+    )
+    movement = serializers.ChoiceField(
+        choices=MovementKind.CHOICES, required=False, allow_blank=True
+    )
     page = serializers.IntegerField(required=False, default=1, min_value=1)
 
     def validate(self, attrs):
@@ -23,3 +30,9 @@ class MovementsQuerySerializer(serializers.Serializer):
     def resolved_period(self):
         data = self.validated_data
         return MovementsPeriod(data["period"], data.get("date_from"), data.get("date_to"))
+
+    def movements_page(self):
+        data = self.validated_data
+        return MovementsPage(
+            self.resolved_period(), data["page"], data.get("method"), data.get("movement")
+        )
