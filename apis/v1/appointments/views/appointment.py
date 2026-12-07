@@ -36,7 +36,9 @@ class AppointmentView(ApiView):
         description=(
             "Lo que muestra el panel de la web que no está en la copia local: equipo, pago "
             "(filas, pagos registrados y reservas) y quién la creó y cuándo. Los textos y montos "
-            "llegan listos para mostrar. Cita que no existe o no es de la colaboradora: 404."
+            "llegan listos para mostrar. También trae la cita y el cliente con el formato de la "
+            "bajada, para mostrar el detalle de una cita que no está en el teléfono. Cita que no "
+            "existe o no es de la colaboradora: 404."
         ),
         responses=AppointmentDetailSerializer,
     )
