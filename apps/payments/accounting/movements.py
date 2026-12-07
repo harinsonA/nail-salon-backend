@@ -21,6 +21,25 @@ class Movements:
         return queryset.filter(fecha_pago__date__gte=start, fecha_pago__date__lte=end)
 
     @staticmethod
+    def of_method(queryset, method):
+        return queryset.filter(metodo_pago=method) if method else queryset
+
+    @staticmethod
+    def of_kind(queryset, kind):
+        return queryset.filter(tipo_movimiento=kind) if kind else queryset
+
+    @staticmethod
+    def by_method(queryset, expense=False):
+        incoming = PaymentExpressions.incoming()
+        return list(
+            queryset.filter(~incoming if expense else incoming)
+            .values("metodo_pago")
+            .annotate(total=Sum("monto_pago"))
+            .filter(total__gt=0)
+            .order_by("-total", "metodo_pago")
+        )
+
+    @staticmethod
     def totals(queryset):
         return queryset.aggregate(
             total_ingresos=Sum("monto_pago", filter=PaymentExpressions.incoming()),

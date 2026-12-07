@@ -11,7 +11,7 @@ from apps.clients.models import Cliente
 from apps.common.utils.currency import Money
 from apps.payments.choices import EstadoDetallePago, EstadoPago, MetodoPago, TipoDetallePago
 from apps.payments.models import DetallePago, Pago
-from apps.payments.views.incomes.list import IncomesListView
+from apps.payments.views.incomes.list import IncomesFilterForm, IncomesListView
 from apps.profiles.models import Perfil
 from apps.tenancy.models import Negocio
 from tests.apis.base import ApiTestCase
@@ -58,12 +58,17 @@ class MovementsApiTests(ApiTestCase):
     def movements(self, **params):
         return self.api_client.get(reverse("api_movements"), params)
 
-    def web(self, start, end):
-        queryset = IncomesListView.queryset.filter(
-            pago__is_removed=False,
-            fecha_pago__date__gte=start,
-            fecha_pago__date__lte=end,
+    def web(self, start, end, method="", movement=""):
+        form = IncomesFilterForm(
+            data={
+                "date_from": start.strftime("%d/%m/%Y"),
+                "date_to": end.strftime("%d/%m/%Y"),
+                "payment_method": method,
+                "movement": movement,
+            }
         )
+        self.assertTrue(form.is_valid(), form.errors)
+        queryset = IncomesListView.queryset.filter(pago__is_removed=False, **form.cleaned_data)
         return IncomesListView().additional_data(queryset), {row.pk: row.monto_movimiento for row in queryset}
 
     def seed(self):
@@ -78,8 +83,8 @@ class MovementsApiTests(ApiTestCase):
         self.detail(removed, "9000", date(2026, 11, 10))
         Pago.objects.filter(pk=removed.pk).update(is_removed=True)
 
-    def assertMatchesWeb(self, body, start, end):
-        totals, rows = self.web(start, end)
+    def assertMatchesWeb(self, body, start, end, method="", movement=""):
+        totals, rows = self.web(start, end, method, movement)
         self.assertEqual(Money.format(body["income"]), totals["total_ingresos"])
         self.assertEqual(Money.format(body["expense"]), totals["total_egresos"])
         self.assertEqual(Money.format(body["net"]), totals["total_neto"])
@@ -153,3 +158,44 @@ class MovementsApiTests(ApiTestCase):
     def test_overdue_pauses_movements(self):
         Negocio.objects.filter(pk=self.negocio.pk).update(estado=Negocio.Estado.MOROSO)
         self.assertApiError(self.movements(), 402, "payment_pending")
+
+    def test_method_filter_matches_the_web(self):
+        self.seed()
+        body = self.movements(method=MetodoPago.EFECTIVO).json()
+        self.assertEqual(body["method"], MetodoPago.EFECTIVO)
+        self.assertMatchesWeb(body, date(2026, 11, 1), date(2026, 11, 30), method=MetodoPago.EFECTIVO)
+        self.assertEqual((body["income"], body["expense"], body["net"]), (20000, 3000, 17000))
+        self.assertEqual(body["by_method"], [{"method": "EFECTIVO", "method_label": "Efectivo", "amount": 20000}])
+
+    def test_movement_filter_matches_the_web(self):
+        self.seed()
+        income = self.movements(movement="income").json()
+        self.assertMatchesWeb(income, date(2026, 11, 1), date(2026, 11, 30), movement="INGRESO")
+        self.assertEqual((income["income"], income["expense"]), (25000, 0))
+        expense = self.movements(movement="expense").json()
+        self.assertMatchesWeb(expense, date(2026, 11, 1), date(2026, 11, 30), movement="EGRESO")
+        self.assertEqual((expense["income"], expense["expense"], expense["net"]), (0, 3000, -3000))
+        self.assertEqual(expense["by_method"], [{"method": "EFECTIVO", "method_label": "Efectivo", "amount": 3000}])
+
+    def test_by_method_adds_incomes_per_method_from_highest(self):
+        self.seed()
+        body = self.movements().json()
+        self.assertEqual(
+            [(item["method"], item["amount"]) for item in body["by_method"]],
+            [("EFECTIVO", 20000), ("TRANSFERENCIA", 5000)],
+        )
+        self.assertEqual(sum(item["amount"] for item in body["by_method"]), body["income"])
+
+    def test_rows_bring_the_appointment_date(self):
+        self.seed()
+        row = self.movements().json()["results"][0]
+        self.assertEqual(row["appointment_date"][:10], "2026-09-01")
+
+    def test_unknown_filters_are_rejected(self):
+        self.assertEqual(self.movements(method="BITCOIN").status_code, 400)
+        self.assertEqual(self.movements(movement="INGRESO").status_code, 400)
+
+    def test_empty_filters_mean_all(self):
+        self.seed()
+        body = self.movements(method="", movement="").json()
+        self.assertEqual((body["method"], body["movement"], body["net"]), (None, None, 22000))

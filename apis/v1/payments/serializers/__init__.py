@@ -6,6 +6,7 @@ from .installment_register import InstallmentRegisterSerializer
 from .installment_reservation import InstallmentReservationSerializer
 from .installment_saved import InstallmentSavedSerializer
 from .movement_row import MovementRowSerializer
+from .movements_by_method import MovementsByMethodSerializer
 from .movements_page import MovementsPageSerializer
 from .movements_query import MovementsQuerySerializer
 
@@ -18,6 +19,7 @@ __all__ = [
     "InstallmentReservationSerializer",
     "InstallmentSavedSerializer",
     "MovementRowSerializer",
+    "MovementsByMethodSerializer",
     "MovementsPageSerializer",
     "MovementsQuerySerializer",
 ]
