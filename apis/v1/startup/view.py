@@ -55,7 +55,6 @@ class StartupView(ApiView):
                 "estado": negocio.estado,
                 "overdue": BusinessStatus(negocio).is_overdue,
             },
-            "app_enabled": True,
             "maintenance": {
                 "active": values[APP_MAINTENANCE.key],
                 "message": values[APP_MAINTENANCE_MESSAGE.key] or None,
