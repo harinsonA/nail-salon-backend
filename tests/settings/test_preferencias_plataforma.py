@@ -1,11 +1,6 @@
-from io import StringIO
-
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
-from django.core.management import call_command
-from django.core.management.base import CommandError
 from django.db import connection
-from django.test import SimpleTestCase, override_settings
 from django_tenants.utils import schema_context
 
 from apps.settings.models import Preference
@@ -14,7 +9,6 @@ from apps.settings.preferences import (
     APP_MAINTENANCE,
     APP_MAINTENANCE_MESSAGE,
     APP_MINIMUM_VERSION,
-    APP_MODULE,
     PREFERENCES,
     RESERVATION_AMOUNT,
     Category,
@@ -88,43 +82,3 @@ class PreferenciasPlataformaTests(NegocioTestCase):
                 APP_MINIMUM_VERSION.set(valor)
         self.assertEqual(APP_MINIMUM_VERSION.set(" 10.20.30 "), "10.20.30")
         self.assertEqual(APP_LATEST_VERSION.set(""), "")
-
-
-class AppModuleTests(NegocioTestCase):
-    esquema = "app_module"
-
-    def test_es_del_negocio_y_esta_apagada_por_defecto(self):
-        self.assertEqual(APP_MODULE.scope, Scope.NEGOCIO)
-        self.assertEqual(APP_MODULE.category, Category.FUNCIONES_NUEVAS)
-        self.assertIs(APP_MODULE.is_enabled(), False)
-
-    def test_se_enciende_solo_en_su_negocio(self):
-        APP_MODULE.set(True)
-        self.assertIs(APP_MODULE.is_enabled(), True)
-        self.assertTrue(Preference.objects.filter(key="app_module", scope=Scope.NEGOCIO).exists())
-        with schema_context("public"):
-            self.assertIs(APP_MODULE.is_enabled(), False)
-            self.assertFalse(Preference.objects.filter(key="app_module").exists())
-
-    @override_settings(DEBUG=True)
-    def test_el_comando_la_enciende_y_la_apaga(self):
-        salida = StringIO()
-        call_command("encender_app_movil", "app-module", stdout=salida)
-        self.assertIn("encendida", salida.getvalue())
-        connection.set_tenant(self.negocio)
-        self.assertIs(APP_MODULE.is_enabled(), True)
-
-        call_command("encender_app_movil", "app_module", "--apagar", stdout=StringIO())
-        connection.set_tenant(self.negocio)
-        self.assertIs(APP_MODULE.is_enabled(), False)
-
-    @override_settings(DEBUG=True)
-    def test_el_comando_avisa_si_el_negocio_no_existe(self):
-        with self.assertRaises(CommandError):
-            call_command("encender_app_movil", "no-existe", stdout=StringIO())
-
-
-class EncenderAppMovilSoloEnDesarrolloTests(SimpleTestCase):
-    def test_exige_debug(self):
-        with self.assertRaises(CommandError):
-            call_command("encender_app_movil", "demo", stdout=StringIO())

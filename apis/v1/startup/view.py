@@ -10,7 +10,6 @@ from apps.settings.preferences.registry import (
     APP_MAINTENANCE,
     APP_MAINTENANCE_MESSAGE,
     APP_MINIMUM_VERSION,
-    APP_MODULE,
 )
 from apps.settings.preferences.service import get_preferences
 from apps.tenancy.business_status import BusinessStatus
@@ -20,7 +19,6 @@ from apps.tenancy.business_status import BusinessStatus
 
 
 STARTUP_PREFERENCES = [
-    APP_MODULE.key,
     APP_MAINTENANCE.key,
     APP_MAINTENANCE_MESSAGE.key,
     APP_MINIMUM_VERSION.key,
@@ -57,7 +55,7 @@ class StartupView(ApiView):
                 "estado": negocio.estado,
                 "overdue": BusinessStatus(negocio).is_overdue,
             },
-            "app_enabled": values[APP_MODULE.key],
+            "app_enabled": True,
             "maintenance": {
                 "active": values[APP_MAINTENANCE.key],
                 "message": values[APP_MAINTENANCE_MESSAGE.key] or None,

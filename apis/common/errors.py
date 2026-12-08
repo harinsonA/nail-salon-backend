@@ -17,12 +17,6 @@ class OutdatedVersion(ApiError):
     default_code = "outdated_version"
 
 
-class AppDisabled(ApiError):
-    status_code = status.HTTP_403_FORBIDDEN
-    default_detail = messages.APP_DISABLED
-    default_code = "app_disabled"
-
-
 class Maintenance(ApiError):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     default_detail = messages.MAINTENANCE

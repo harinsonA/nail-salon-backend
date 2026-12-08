@@ -5,7 +5,6 @@ from apps.settings.preferences.registry import (
     APP_MAINTENANCE,
     APP_MAINTENANCE_MESSAGE,
     APP_MINIMUM_VERSION,
-    APP_MODULE,
 )
 from apps.settings.preferences.service import set_preference
 from apps.tenancy.models import Negocio
@@ -43,12 +42,11 @@ class StartupTests(ApiTestCase):
         self.assertEqual(data["version"], {"minimum": "1.2.0", "latest": "1.4.0"})
         self.assertEqual(data["maintenance"], {"active": True, "message": "Volvemos a las 10"})
 
-    def test_answers_even_with_old_version_or_disabled_app(self):
+    def test_answers_even_with_old_version(self):
         set_preference(APP_MINIMUM_VERSION.key, "2.0.0")
-        set_preference(APP_MODULE.key, False)
         response = self.startup(HTTP_X_APP_VERSION="1.0.0")
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(response.json()["app_enabled"])
+        self.assertTrue(response.json()["app_enabled"])
 
     def test_reports_business_status_even_when_unavailable(self):
         for estado, overdue in ((Negocio.Estado.MOROSO, True), (Negocio.Estado.PAUSADO, False)):

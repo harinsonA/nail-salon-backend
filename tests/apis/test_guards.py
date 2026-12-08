@@ -8,7 +8,6 @@ from apps.settings.preferences.registry import (
     APP_MAINTENANCE,
     APP_MAINTENANCE_MESSAGE,
     APP_MINIMUM_VERSION,
-    APP_MODULE,
 )
 from apps.settings.preferences.service import set_preference
 from apps.tenancy.models import Negocio
@@ -54,10 +53,6 @@ class GuardChainTests(ApiTestCase):
     def test_version_is_checked_before_session(self):
         set_preference(APP_MINIMUM_VERSION.key, "2.0.0")
         self.assertApiError(self.call(), 426, "outdated_version")
-
-    def test_disabled_app_answers_403(self):
-        set_preference(APP_MODULE.key, False)
-        self.assertApiError(self.call(), 403, "app_disabled")
 
     def test_maintenance_answers_503_with_its_message(self):
         set_preference(APP_MAINTENANCE.key, True)
