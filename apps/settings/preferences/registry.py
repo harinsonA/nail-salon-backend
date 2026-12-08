@@ -140,19 +140,6 @@ RESERVATION_PAYMENT_METHOD = ChoicePreference(
 )
 
 
-APP_MODULE = BooleanPreference(
-    key="app_module",
-    label="App móvil",
-    help_text=(
-        "Permite usar la app móvil en este negocio. "
-        "Se activa solo desde la base de datos."
-    ),
-    default=False,
-    category=Category.FUNCIONES_NUEVAS,
-    scope=Scope.NEGOCIO,
-)
-
-
 APP_SENTRY_TEST = BooleanPreference(
     key="app_sentry_prueba_errores",
     label="Prueba de errores de Sentry",
@@ -273,7 +260,6 @@ PREFERENCES = PreferenceRegistry(
     RESERVATION_DISCOUNTS_TOTAL,
     RESERVATION_AMOUNT,
     RESERVATION_PAYMENT_METHOD,
-    APP_MODULE,
     APP_SENTRY_TEST,
     APP_MINIMUM_VERSION,
     APP_LATEST_VERSION,

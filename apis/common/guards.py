@@ -3,8 +3,8 @@ from django.core.exceptions import ValidationError
 from apis.common import errors
 from apps.profiles.middleware import debe_cambiar_clave
 from apps.profiles.permisos import SOLO_ADMINISTRACION, SOLO_CON_EQUIPO, administra_el_negocio
-from apps.settings.preferences.registry import APP_MAINTENANCE, APP_MAINTENANCE_MESSAGE, APP_MODULE
-from apps.settings.preferences.service import get_preference, get_preferences
+from apps.settings.preferences.registry import APP_MAINTENANCE, APP_MAINTENANCE_MESSAGE
+from apps.settings.preferences.service import get_preferences
 from apps.settings.preferences.versions import AppVersion
 from apps.tenancy.business_status import BusinessStatus
 from apps.tenancy.business_status.messages import PAYMENT_PENDING
@@ -40,12 +40,6 @@ class AppVersionGuard(Guard):
             version = ""
         if not version or AppVersion.is_above(minimum, version):
             raise errors.OutdatedVersion()
-
-
-class AppEnabledGuard(Guard):
-    def check(self, request, view):
-        if not get_preference(APP_MODULE.key):
-            raise errors.AppDisabled()
 
 
 class MaintenanceGuard(Guard):
@@ -109,7 +103,6 @@ class RolePermissionGuard(Guard):
 class GuardChain:
     DEFAULT = (
         AppVersionGuard,
-        AppEnabledGuard,
         MaintenanceGuard,
         BusinessAvailableGuard,
         SessionGuard,
