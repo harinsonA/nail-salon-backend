@@ -318,9 +318,10 @@ La app Hi-Agenda (repositorio aparte) habla con cada negocio por `/api/v1/`, en 
 | Cuenta | `me/`, `me/profile/`, `me/preferences/` |
 | Datos | `home/`, `sync/changes/`, catálogos, `clients/`, `categories/`, `services/` |
 | Citas | `appointments/`, `appointments/<id>/`, `.../complete/`, `.../cancel/`, `.../restore/`, `appointment-settings/reservation/` |
+| Pagos | `debtors/`, `payments/<id>/installment/`, `movements/`, `completed-payments/` (mismos motores de `apps/payments/accounting` que la web; Deudores, Movimientos y Completados solo administración) |
 | Esquema | `schema/` y `docs/` (Swagger, solo con `DEBUG=True`) |
 
-En la raíz, `POST /api/platform/app-release/` recibe `{"version": "x.y.z"}` con `Authorization: Bearer <APP_RELEASE_SECRET>` y actualiza la «Última versión» de la app que ve el panel.
+En la raíz, `POST /api/platform/app-release/` recibe `{"version": "x.y.z"}` con `Authorization: Bearer <APP_RELEASE_SECRET>` y actualiza la «Última versión» de la app que ve el panel. La «Versión mínima» se pone a mano en el panel (`/admin/settings/preferenciaplataforma/`), solo después de que Google apruebe la versión nueva; desde la 1.1.0 (7 dic 2026) cada versión de la app sube su número en `app.json`.
 
 ## 💾 Modelos de Datos
 
