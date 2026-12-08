@@ -25,7 +25,6 @@ class StartupTests(ApiTestCase):
             response.json(),
             {
                 "business": {"nombre": self.negocio.nombre, "estado": "activo", "overdue": False},
-                "app_enabled": True,
                 "maintenance": {"active": False, "message": None},
                 "version": {"minimum": None, "latest": None},
                 "currency": "CLP",
@@ -46,7 +45,6 @@ class StartupTests(ApiTestCase):
         set_preference(APP_MINIMUM_VERSION.key, "2.0.0")
         response = self.startup(HTTP_X_APP_VERSION="1.0.0")
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.json()["app_enabled"])
 
     def test_reports_business_status_even_when_unavailable(self):
         for estado, overdue in ((Negocio.Estado.MOROSO, True), (Negocio.Estado.PAUSADO, False)):
