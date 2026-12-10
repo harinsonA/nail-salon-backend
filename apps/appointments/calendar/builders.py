@@ -13,7 +13,7 @@ OVERDUE_STATUS = "vencida"
 
 ACTIONS = {
     "detalle": ("Ver detalle", "visibility", "agenda_see_modal", "canvas-modal"),
-    "editar": ("Editar cita", "edit_document", "agenda_update_modal", "bs-xl-modal"),
+    "editar": ("Reprogramar / editar", "images/common/schedule.svg", "agenda_update_modal", "bs-xl-modal"),
     "completar": ("Completar cita", "check_circle", "agenda_confirmation_modal", "bs-modal"),
     "cancelar": ("Cancelar cita", "cancel", "agenda_cancel_modal", "canvas-modal is-danger"),
     "restaurar": ("Restaurar cita", "restore", "agenda_restore_modal", "canvas-modal"),
@@ -55,9 +55,10 @@ class CalendarBuilder:
     @staticmethod
     def action(key, appointment_id):
         label, icon, url_name, class_name = ACTIONS[key]
+        icon_field = {"iconImage": static(icon)} if icon.endswith(".svg") else {"icon": icon}
         return {
             "label": label,
-            "icon": icon,
+            **icon_field,
             "link": reverse(url_name, args=[appointment_id]),
             "bsModal": True,
             "className": class_name,
