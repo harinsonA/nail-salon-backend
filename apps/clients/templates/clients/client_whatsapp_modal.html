@@ -43,14 +43,19 @@
 </div>
 <script>
   $(() => {
-    const isMobileDevice = () => /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-      || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const isPhone = () => !/iPad/i.test(navigator.userAgent)
+      && /iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent);
 
     const messageInput = document.getElementById('{{ form.message.id_for_label }}');
     const whatsappBtn = document.getElementById('client_whatsapp_btn');
     const { webUrl, appUrl } = whatsappBtn.dataset;
-    const whatsappUrl = isMobileDevice() ? appUrl : webUrl;
+    const phone = isPhone();
+    const whatsappUrl = phone ? appUrl : webUrl;
     const separator = whatsappUrl.includes('?') ? '&' : '?';
+
+    if (phone) {
+      whatsappBtn.removeAttribute('target');
+    }
 
     const refreshLink = () => {
       const message = messageInput.value.trim();
